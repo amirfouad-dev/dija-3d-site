@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- interactive-widget: shrink the page when the phone keyboard opens, so the
+       fixed chat bar rides above it instead of hiding behind it. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <title>DIJA TECHNOLOGIES — Mobile Games, Apps &amp; Software Solutions</title>
+  <meta name="description" content="DIJA TECHNOLOGIES — We engineer worlds that fit in your pocket, and platforms that run companies. Mobile games, apps and software solutions, crafted in the lab." />
+  <meta name="theme-color" content="#030014" />
+  <link rel="canonical" href="https://dija-technologies.com/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DIJA TECHNOLOGIES" />
+  <meta property="og:title" content="DIJA TECHNOLOGIES — Mobile Games, Apps &amp; Software Solutions" />
+  <meta property="og:description" content="We engineer worlds that fit in your pocket, and platforms that run companies. An immersive 3D portfolio of games, apps and software solutions." />
+  <meta property="og:url" content="https://dija-technologies.com/" />
+  <meta property="og:image" content="https://dija-technologies.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DIJA TECHNOLOGIES — Mobile Games, Apps &amp; Software Solutions" />
+  <meta name="twitter:description" content="We engineer worlds that fit in your pocket, and platforms that run companies." />
+  <meta name="twitter:image" content="https://dija-technologies.com/assets/og.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "DIJA TECHNOLOGIES",
+    "url": "https://dija-technologies.com/",
+    "logo": "https://dija-technologies.com/assets/icon-512.png",
+    "email": "dija-technologies@dija-technologies.com",
+    "description": "Independent studio crafting mobile games, apps and custom software solutions.",
+    "sameAs": []
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="/umami.js" data-website-id="e3871bad-edbe-425a-afa3-6fdd1911b5af"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three-0.160.0/build/three.module.min.js",
+      "three/addons/": "/vendor/three-0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <noscript>
+    <section>
+      <h1>DIJA TECHNOLOGIES — Mobile Games, Apps &amp; Software Solutions</h1>
+      <p>We engineer worlds that fit in your pocket, and platforms that run companies.
+         This portfolio is an interactive 3D experience that needs JavaScript.</p>
+      <ul>
+        <li><strong>CUBE CRASH</strong> — our flagship neon block-puzzle for Android: free, offline, no ads.</li>
+        <li><strong>Heavy Machinery Dispatch</strong> — a 24/7 machine-sourcing &amp; deal-management platform.
+            <a href="/solutions/machinery-dispatch/">Read the case study</a>.</li>
+        <li><strong>Mini Puppy EG</strong> — a live pet-import commerce site.
+            <a href="https://minipuppyeg.com">Visit the live site</a>.</li>
+        <li>Mobile apps, UI/UX design and custom software solutions.</li>
+        <li><strong>Free tools</strong>: <a href="/check/">Website Report Card</a>,
+            <a href="/compare/">Site vs. Site comparison</a>,
+            <a href="/watch/">Telegram Price Watcher</a>,
+            <a href="/uptime/">Uptime Guard</a>.</li>
+      </ul>
+      <p>Contact: <a href="mailto:dija-technologies@dija-technologies.com">dija-technologies@dija-technologies.com</a></p>
+    </section>
+  </noscript>
+  <!-- WebGL canvas -->
+  <canvas id="scene"></canvas>
+
+  <!-- Cinematic overlays -->
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <!-- Loading screen + enter gate -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-mark">DIJA<span>TECHNOLOGIES</span></div>
+      <div class="loader-bar"><span></span></div>
+      <div class="loader-pct">0%</div>
+      <div class="loader-enter">
+        <p class="enter-hint">An immersive experience — best with sound on.</p>
+        <div class="enter-row">
+          <button class="enter-btn enter-primary" id="enterSound">ENTER <em>&#9835;</em></button>
+          <button class="enter-btn enter-ghost" id="enterMuted">EXPLORE MUTED</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI overlay -->
+  <div id="ui">
+    <!-- Mobile menu toggle (hidden on desktop) -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">DIJA&nbsp;TECHNOLOGIES</span>
+        <span class="brand-sub">GAMES &middot; APPS&nbsp;&amp;&nbsp;SOFTWARE</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-link is-active" data-view="games">GAMES</a>
+        <!-- SERVICES: the site never said what Amir actually SELLS. It does now. -->
+        <a href="/services/" class="nav-link">SERVICES</a>
+        <a href="#" class="nav-link" data-view="contact">CONTACT</a>
+        <a href="/tools/" class="nav-link">FREE TOOLS</a>
+        <a href="#" class="grid-btn" id="gridToggle" aria-label="See all work as a grid"><span class="gt-long">ALL WORK</span><span class="gt-short">&#8862;</span></a>
+        <a href="#" class="cta-btn" id="ctaProject"><span class="cta-long">START A PROJECT</span><span class="cta-short">HIRE US</span> &rarr;</a>
+      </nav>
+    </header>
+
+    <!-- Grid / index view of all work -->
+    <div id="gridView" aria-hidden="true">
+      <div class="grid-head">
+        <span class="grid-title">ALL WORK</span>
+        <button class="grid-close" id="gridClose" aria-label="Close grid">&times;</button>
+      </div>
+      <div class="grid-cards" id="gridCards"></div>
+    </div>
+
+    <!-- Left menu -->
+    <section class="menu" id="menu">
+      <h1 class="menu-title">WHAT ARE YOU<br />LOOKING FOR?</h1>
+      <ul class="menu-list">
+        <!-- SERVICES is a real page, not a carousel filter — hence .menu-link, not
+             .menu-item (main.js binds setFilter/openContact to every .menu-item via
+             data-cat; a link with no data-cat would fire setFilter(undefined)).
+             It must live here as well as in the topbar: on phones the topbar nav
+             links are display:none and this menu is the only navigation. -->
+        <li><a class="menu-link" href="/services/"><span class="arrow">&rarr;</span> SERVICES</a></li>
+        <li><button class="menu-item" data-cat="games"><span class="arrow">&rarr;</span> GAMES</button></li>
+        <li><button class="menu-item" data-cat="apps"><span class="arrow">&rarr;</span> MOBILE APPS</button></li>
+        <li><button class="menu-item" data-cat="design"><span class="arrow">&rarr;</span> UI / UX DESIGN</button></li>
+        <li><button class="menu-item" data-cat="solutions"><span class="arrow">&rarr;</span> SOFTWARE SOLUTIONS</button></li>
+        <li><button class="menu-item" data-cat="tools"><span class="arrow">&rarr;</span> FREE TOOLS</button></li>
+        <li><button class="menu-item" data-cat="studio"><span class="arrow">&rarr;</span> THE STUDIO</button></li>
+        <li><button class="menu-item" data-cat="contact"><span class="arrow">&rarr;</span> CONTACT</button></li>
+      </ul>
+    </section>
+
+    <!-- TALK TO US — one zone, bottom-left. The ask bar is the invitation;
+         WhatsApp sits beside it for people who'd rather message than type here.
+         Keeping both in one cluster is what stops the corners filling up. -->
+    <div class="talk">
+      <form class="ask" autocomplete="off">
+        <span class="ask-glyph">◆</span>
+        <input class="ask-input" type="text" placeholder="Ask DIJA anything…" aria-label="Ask DIJA anything" />
+        <button class="ask-send" type="submit" aria-label="Send">&rarr;</button>
+      </form>
+      <!-- Phones only (CSS hides it above 720px). The desktop ask bar is an open
+           invitation and stays as it is; a phone has no room for a 360px bar, so
+           there the chat lives behind this launcher and opens as a bottom sheet. -->
+      <button class="chat-fab" id="chatFab" type="button" aria-expanded="false"
+              aria-label="Chat with DIJA">
+        <svg class="chat-fab-bubble" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.5 2.8 10.9c0 2.2 1.05 4.2 2.75 5.6-.12 1-.6 2.35-1.5 3.4 1.7-.25 3.3-1.05 4.4-1.8 1.1.35 2.3.55 3.55.55 5.1 0 9.2-3.5 9.2-7.75S17.1 3 12 3z"/></svg>
+        <span class="chat-fab-x" aria-hidden="true">&times;</span>
+      </button>
+      <a class="wa-icon" href="https://wa.me/201152117994?text=Hi%20DIJA%20%E2%80%94%20I%20found%20you%20through%20your%20website."
+         target="_blank" rel="noopener" aria-label="Message DIJA on WhatsApp" title="Message us on WhatsApp"
+         onclick="if(window.umami)umami.track('whatsapp-click')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.21 3.06c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.02h-.01c-1.52 0-3.02-.41-4.32-1.18l-.31-.18-3.21.84.86-3.13-.2-.32a8.21 8.21 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24z"/></svg>
+      </a>
+    </div>
+    <div class="ask-answer" aria-live="polite"></div>
+
+    <!-- Carousel controls: prev / clickable progress / next -->
+    <div class="carousel-ctrl" id="carouselCtrl">
+      <button class="cc-arrow" id="prevBtn" aria-label="Previous panel">&#8249;</button>
+      <div class="progress" id="progress"></div>
+      <button class="cc-arrow" id="nextBtn" aria-label="Next panel">&#8250;</button>
+    </div>
+
+    <!-- Corner hints -->
+    <div class="hint hint-scroll" id="scrollCue">
+      <span class="drag-cue"><i></i></span> DRAG TO EXPLORE
+    </div>
+    <div class="hint hint-count"><span id="count">01</span> / <span id="total">15</span> PANELS</div>
+
+    <button id="sound" class="sound" aria-label="Mute">
+      <span class="sound-bars"><i></i><i></i><i></i></span>
+    </button>
+    <div class="credit">Music: Kevin&nbsp;MacLeod &middot; CC&nbsp;BY</div>
+  </div>
+
+  <!-- Floating hover label -->
+  <div id="hoverLabel"></div>
+
+  <!-- Custom cursor -->
+  <div id="cursor"></div>
+
+  <!-- Detail / contact overlay -->
+  <div id="project" class="project">
+    <div class="project-backdrop"></div>
+    <aside class="project-card">
+      <button class="project-close" aria-label="Close">&times;</button>
+      <div class="project-cat"></div>
+      <h2 class="project-title"></h2>
+      <p class="project-desc"></p>
+      <div class="project-tags"></div>
+      <ul class="project-features"></ul>
+      <div class="project-actions"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

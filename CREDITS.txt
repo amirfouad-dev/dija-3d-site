@@ -1,0 +1,21 @@
+MUSIC
+=====
+Background music (a smooth bossa-nova lounge bed) by Kevin MacLeod:
+
+  Now playing:  "Bossa Antigua"   (audio/bossa-antigua.mp3)
+  Alternate:    "Sidewalk Shade"  (audio/sidewalk-shade.mp3)
+  Older tracks: "Airport Lounge", "Backbay Lounge" (audio/*.mp3)
+
+  Kevin MacLeod (incompetech.com)
+  Licensed under Creative Commons: By Attribution 4.0 License
+  http://creativecommons.org/licenses/by/4.0/
+
+You are free to use these tracks (including commercially) AS LONG AS you keep
+this attribution. Because the site plays one of them, the visible on-screen
+"Music: Kevin MacLeod (CC BY)" credit (the .credit line in index.html) MUST
+stay while the site is published.
+
+To swap the track, change MUSIC_SRC near the top of main.js (it points at
+audio/bossa-antigua.mp3 by default). To use your OWN music instead, drop an
+.mp3 into audio/ and point MUSIC_SRC at it — if that track is not CC BY you
+can update or remove the on-screen credit accordingly.

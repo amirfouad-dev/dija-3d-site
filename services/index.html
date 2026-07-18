@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — DIJA TECHNOLOGIES</title>
+  <meta name="description" content="What DIJA TECHNOLOGIES builds: interactive 3D websites and product showcases, mobile apps and games, custom business software, and UI/UX design. Cairo-based studio." />
+  <meta name="theme-color" content="#030014" />
+  <link rel="canonical" href="https://dija-technologies.com/services/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DIJA TECHNOLOGIES" />
+  <meta property="og:title" content="Services — DIJA TECHNOLOGIES" />
+  <meta property="og:description" content="Interactive 3D websites, mobile apps and games, business software, UI/UX. Built by an independent studio in Cairo." />
+  <meta property="og:url" content="https://dija-technologies.com/services/" />
+  <meta property="og:image" content="https://dija-technologies.com/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script defer src="/umami.js" data-website-id="e3871bad-edbe-425a-afa3-6fdd1911b5af"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@700;900&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #030014; --fg: #eef2ff; --muted: #8fa3c8; --cyan: #00f0ff;
+      --line: rgba(140, 160, 220, 0.16); --display: "Orbitron", sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: radial-gradient(ellipse at 50% -10%, #12002a 0%, var(--bg) 55%);
+      color: var(--fg); font-family: "Space Grotesk", sans-serif; min-height: 100vh; }
+    a { color: var(--cyan); }
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 26px 6vw; }
+    .brand { text-decoration: none; font-family: "Audiowide", var(--display); font-size: 17px; letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #ff7a5c, #ff1e1e 55%, #c20014); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 9px rgba(255, 30, 30, 0.35)); }
+    .top .cta { color: #fff; text-decoration: none; font-size: 11px; letter-spacing: 0.2em; font-weight: 600; padding: 9px 16px;
+      border: 1px solid rgba(255, 30, 30, 0.65); border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,30,30,0.18), rgba(194,0,20,0.28)); box-shadow: 0 0 14px rgba(255,30,30,0.25); white-space: nowrap; }
+    main { max-width: 1000px; margin: 0 auto; padding: 4vh 6vw 80px; }
+    .head { text-align: center; }
+    .kicker { font-size: 11px; letter-spacing: 0.4em; color: var(--cyan); margin-bottom: 18px; }
+    h1 { font-family: var(--display); font-weight: 900; font-size: clamp(26px, 5vw, 46px); letter-spacing: 0.06em; line-height: 1.15; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, var(--cyan), #ff2bd6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { color: var(--muted); margin: 18px auto 52px; max-width: 620px; font-size: 15px; line-height: 1.7; }
+
+    .svc { display: grid; grid-template-columns: 220px 1fr; gap: 30px; align-items: start;
+      border: 1px solid var(--line); border-radius: 20px; padding: 30px 32px; margin-bottom: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.018)); }
+    @media (max-width: 760px) { .svc { grid-template-columns: 1fr; gap: 18px; padding: 24px 22px; } }
+    .svc .mark { font: 900 15px var(--display); letter-spacing: 0.1em; line-height: 1.4; }
+    .svc .mark span { display: block; font: 600 10px "Space Grotesk", sans-serif;
+      letter-spacing: 0.22em; color: var(--muted); margin-top: 8px; text-transform: uppercase; }
+    .svc .lead { font-size: 15.5px; line-height: 1.7; color: var(--fg); margin-bottom: 14px; }
+    .svc .who { font-size: 13.5px; line-height: 1.65; color: var(--muted); margin-bottom: 16px; }
+    .svc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .svc li { font-size: 11.5px; letter-spacing: 0.06em; color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+    .svc .proof { display: inline-block; font: 700 11px var(--display); letter-spacing: 0.16em;
+      text-decoration: none; }
+
+    .s1 { border-color: rgba(0,240,255,0.35); }
+    .s1 .mark, .s1 .proof { color: var(--cyan); }
+    .s2 { border-color: rgba(255,43,214,0.32); }
+    .s2 .mark, .s2 .proof { color: #ff2bd6; }
+    .s3 { border-color: rgba(0,230,118,0.32); }
+    .s3 .mark, .s3 .proof { color: #00e676; }
+    .s4 { border-color: rgba(255,179,0,0.32); }
+    .s4 .mark, .s4 .proof { color: #ffb300; }
+
+    .how { margin-top: 46px; border: 1px solid var(--line); border-radius: 20px; padding: 30px 32px;
+      background: rgba(255,255,255,0.02); }
+    .how h2 { font: 900 14px var(--display); letter-spacing: 0.2em; margin-bottom: 20px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
+    .step b { display: block; font: 700 11px var(--display); letter-spacing: 0.14em; color: var(--cyan); margin-bottom: 7px; }
+    .step p { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+
+    #ctaBlock { margin-top: 46px; border: 1px solid rgba(255,30,30,0.4); border-radius: 20px;
+      padding: 36px 26px; text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,30,30,0.12), transparent 70%); }
+    #ctaBlock h2 { font-family: var(--display); font-size: 20px; letter-spacing: 0.08em; margin-bottom: 10px; }
+    #ctaBlock p { color: var(--muted); font-size: 14.5px; max-width: 520px; margin: 0 auto 24px; line-height: 1.65; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font: 700 12px var(--display); letter-spacing: 0.16em; padding: 14px 24px; border-radius: 999px; }
+    .btn-red { color: #fff; border: 1px solid rgba(255,30,30,0.65);
+      background: linear-gradient(180deg, rgba(255,30,30,0.35), rgba(194,0,20,0.5)); box-shadow: 0 0 22px rgba(255,30,30,0.4); }
+    .btn-wa { color: #052e16; background: linear-gradient(135deg, #4ade80, #25d366); }
+    .btn-li { color: #fff; border: 1px solid rgba(10,102,194,0.8); background: rgba(10,102,194,0.22); }
+    .btn svg { width: 15px; height: 15px; fill: currentColor; }
+
+    footer { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: 0.14em; padding: 34px 0 44px; }
+    footer a { color: var(--muted); }
+    .founder { margin-top: 10px; font-size: 11.5px; letter-spacing: 0.04em; }
+    .founder a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a class="brand" href="/">DIJA&nbsp;TECHNOLOGIES</a>
+    <a class="cta" href="/#contact">START A PROJECT &rarr;</a>
+  </div>
+
+  <main>
+    <div class="head">
+      <div class="kicker">WHAT WE BUILD</div>
+      <h1>SERVICES &mdash; <em>AND WHAT THEY'RE FOR</em></h1>
+      <p class="sub">An independent studio in Cairo. We build the thing, we ship it, and we stay
+        responsible for it. Below is exactly what we do, who each one is for, and the work that
+        proves it — no brochure language.</p>
+    </div>
+
+    <section class="svc s1">
+      <div class="mark">3D WEBSITES &amp;<br />PRODUCT SHOWCASES<span>Our rare skill</span></div>
+      <div>
+        <p class="lead">Websites people actually remember. Real-time 3D running in the browser —
+          no app to install, no plugin, works on a phone.</p>
+        <p class="who"><b>Who it's for:</b> real-estate developers selling off-plan units, brands
+          with a physical product, anyone whose competitors all have the same flat template site.
+          If people need to <i>feel</i> the thing before they buy it, this is the difference between
+          a brochure and a walkthrough.</p>
+        <ul>
+          <li>Three.js / WebGL</li><li>Interactive property tours</li><li>360° product views</li>
+          <li>Mobile-first</li><li>Hosted &amp; maintained</li>
+        </ul>
+        <a class="proof" href="/">THE SITE YOU'RE ON IS THE DEMO &rarr;</a>
+      </div>
+    </section>
+
+    <section class="svc s2">
+      <div class="mark">MOBILE APPS<br />&amp; GAMES<span>Android &amp; iOS</span></div>
+      <div>
+        <p class="lead">Apps and games designed, coded and polished in-house — from the first
+          sketch to the store listing.</p>
+        <p class="who"><b>Who it's for:</b> businesses that need their service in people's pockets,
+          and anyone with a game idea that deserves to be built properly rather than cheaply.</p>
+        <ul>
+          <li>Android &amp; iOS</li><li>Offline-first</li><li>Game design</li>
+          <li>Store submission</li><li>Post-launch updates</li>
+        </ul>
+        <a class="proof" href="/#games">SEE CUBE CRASH &rarr;</a>
+      </div>
+    </section>
+
+    <section class="svc s3">
+      <div class="mark">BUSINESS<br />SOFTWARE<span>Built for the field</span></div>
+      <div>
+        <p class="lead">The unglamorous software that decides whether a company makes money:
+          dispatch, sourcing, collections, stock. Built around how the work actually happens —
+          not how a template thinks it should.</p>
+        <p class="who"><b>Who it's for:</b> operations that are still run on WhatsApp threads and
+          Excel sheets, and are quietly bleeding money because nobody can see the whole picture.</p>
+        <ul>
+          <li>Dispatch &amp; fleet</li><li>Sourcing engines</li><li>Receivables &amp; collections</li>
+          <li>Dashboards</li><li>WhatsApp / Telegram alerts</li>
+        </ul>
+        <a class="proof" href="/solutions/machinery-dispatch/">READ THE MACHINERY CASE STUDY &rarr;</a>
+      </div>
+    </section>
+
+    <section class="svc s4">
+      <div class="mark">UI / UX<br />DESIGN<span>Before a line of code</span></div>
+      <div>
+        <p class="lead">Interfaces that don't need explaining. We design the flow first, so the
+          build doesn't get rewritten twice.</p>
+        <p class="who"><b>Who it's for:</b> anyone whose product works but nobody can figure out
+          how to use it — and anyone about to build something and wanting to get it right the
+          first time.</p>
+        <ul>
+          <li>Product flows</li><li>Design systems</li><li>Prototypes</li><li>Redesigns</li>
+        </ul>
+        <a class="proof" href="/tools/">SEE THE FREE TOOLS WE DESIGNED &rarr;</a>
+      </div>
+    </section>
+
+    <div class="how">
+      <h2>HOW WORKING WITH US GOES</h2>
+      <div class="steps">
+        <div class="step"><b>1 · TALK</b><p>You tell us what's broken or what you want to build.
+          We tell you honestly whether we're the right people for it.</p></div>
+        <div class="step"><b>2 · SCOPE</b><p>We come back with what we'd build, how long it takes,
+          and what it costs. One number, in writing, before anything starts.</p></div>
+        <div class="step"><b>3 · BUILD</b><p>You see it as it grows — not one big reveal at the end.
+          You can change your mind while changing your mind is still cheap.</p></div>
+        <div class="step"><b>4 · SHIP &amp; STAY</b><p>We launch it and we don't disappear. Hosting,
+          fixes and updates are part of the deal, not a surprise invoice.</p></div>
+      </div>
+    </div>
+
+    <div id="ctaBlock">
+      <h2>TELL US WHAT YOU'RE BUILDING</h2>
+      <p>No forms to fill out for a week. Message us and you'll be talking to the person who'll
+        actually build it — usually the same day.</p>
+      <div class="actions">
+        <a class="btn btn-red" href="/#contact">START A PROJECT &rarr;</a>
+        <a class="btn btn-wa" href="https://wa.me/201152117994?text=Hi%20DIJA%20%E2%80%94%20I%20saw%20your%20services%20page."
+           target="_blank" rel="noopener" onclick="if(window.umami)umami.track('whatsapp-click',{from:'services'})">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.21 3.06c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.02h-.01c-1.52 0-3.02-.41-4.32-1.18l-.31-.18-3.21.84.86-3.13-.2-.32a8.21 8.21 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24z"/></svg>
+          WHATSAPP
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © DIJA TECHNOLOGIES · <a href="/">dija-technologies.com</a> ·
+    <a href="/tools/">Free tools</a>
+    <div class="founder">Founded by Amir Fouad ·
+      <a href="https://www.linkedin.com/in/amir-mohamed-34021622" target="_blank" rel="noopener"
+         onclick="if(window.umami)umami.track('linkedin-click',{from:'services'})">Connect on LinkedIn &rarr;</a>
+    </div>
+  </footer>
+</body>
+</html>

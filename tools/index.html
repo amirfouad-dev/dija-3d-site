@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Tools — DIJA TECHNOLOGIES</title>
+  <meta name="description" content="Four free tools by DIJA TECHNOLOGIES: Website Report Card, Site vs. Site battle, Telegram Price Watcher and Uptime Guard. No signup, free forever." />
+  <meta name="theme-color" content="#030014" />
+  <link rel="canonical" href="https://dija-technologies.com/tools/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DIJA TECHNOLOGIES" />
+  <meta property="og:title" content="Four free tools for your business — by DIJA TECHNOLOGIES" />
+  <meta property="og:description" content="Grade your website, battle a competitor, watch any price, guard your uptime — all free, all in seconds." />
+  <meta property="og:url" content="https://dija-technologies.com/tools/" />
+  <meta property="og:image" content="https://dija-technologies.com/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script defer src="/umami.js" data-website-id="e3871bad-edbe-425a-afa3-6fdd1911b5af"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@700;900&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #030014; --fg: #eef2ff; --muted: #8fa3c8; --cyan: #00f0ff;
+      --line: rgba(140, 160, 220, 0.16); --display: "Orbitron", sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: radial-gradient(ellipse at 50% -10%, #12002a 0%, var(--bg) 55%);
+      color: var(--fg); font-family: "Space Grotesk", sans-serif; min-height: 100vh; }
+    a { color: var(--cyan); }
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 26px 6vw; }
+    .brand { text-decoration: none; font-family: "Audiowide", var(--display); font-size: 17px; letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #ff7a5c, #ff1e1e 55%, #c20014); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 9px rgba(255, 30, 30, 0.35)); }
+    .top .cta { color: #fff; text-decoration: none; font-size: 11px; letter-spacing: 0.2em; font-weight: 600; padding: 9px 16px;
+      border: 1px solid rgba(255, 30, 30, 0.65); border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,30,30,0.18), rgba(194,0,20,0.28)); box-shadow: 0 0 14px rgba(255,30,30,0.25); white-space: nowrap; }
+    main { max-width: 980px; margin: 0 auto; padding: 4vh 6vw 80px; text-align: center; }
+    .kicker { font-size: 11px; letter-spacing: 0.4em; color: #ffb300; margin-bottom: 18px; }
+    h1 { font-family: var(--display); font-weight: 900; font-size: clamp(26px, 5vw, 46px); letter-spacing: 0.06em; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, #ffb300, #ff6d00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { color: var(--muted); margin: 18px auto 46px; max-width: 560px; font-size: 15px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; text-align: left; }
+    .tool { display: flex; flex-direction: column; text-decoration: none; color: var(--fg);
+      border: 1px solid rgba(160,180,240,0.28); border-radius: 18px; overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.03));
+      box-shadow: 0 6px 26px rgba(0,0,0,0.4);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+    .tool:hover { transform: translateY(-5px); border-color: rgba(255,179,0,0.7); box-shadow: 0 16px 46px rgba(255,140,0,0.18); }
+    /* NO SCREENSHOTS. A page shrunk into a 390px card renders its text at ~4px —
+       it will always read as a wall of unreadable fuzz, no matter how you crop it.
+       Each card now gets ONE bold drawn element instead: the grade, the duel, the
+       price, the pulse. Pure CSS, so it stays crisp at any size and weighs nothing.
+       (The screenshots are still used by the 3D panels on the homepage, where they
+       render large enough to actually read.) */
+    .tool .hero { aspect-ratio: 2.2; position: relative; display: flex;
+      flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      border-bottom: 1px solid rgba(160,180,240,0.22); overflow: hidden; }
+    .tool .hero::after { content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 120%, rgba(255,255,255,0.07), transparent 70%); }
+    .tool .cap { position: relative; z-index: 1; font-size: 9.5px; letter-spacing: 0.22em;
+      color: var(--muted); text-transform: uppercase; }
+
+    /* Report card — the grade, big enough to read across the room. */
+    .h-check { background: radial-gradient(ellipse at 50% 40%, rgba(0,240,255,0.16), transparent 65%), #070718; }
+    .h-check .grade { position: relative; z-index: 1; font: 900 60px var(--display); color: var(--cyan);
+      line-height: 1; text-shadow: 0 0 30px rgba(0,240,255,0.55); }
+    .h-check .meter { position: relative; z-index: 1; width: 132px; height: 5px; border-radius: 3px;
+      background: rgba(255,255,255,0.12); overflow: hidden; }
+    .h-check .meter i { display: block; height: 100%; background: var(--cyan);
+      box-shadow: 0 0 12px rgba(0,240,255,0.8); }
+
+    /* Compare — the duel. Green wins, amber loses. */
+    .h-compare { background: radial-gradient(ellipse at 50% 40%, rgba(255,43,214,0.13), transparent 65%), #0b0618; }
+    .h-compare .duel { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; }
+    .h-compare .side { font: 900 48px var(--display); line-height: 1; width: 74px; height: 74px;
+      display: grid; place-items: center; border-radius: 16px; border: 1px solid; }
+    .h-compare .win { color: #00e676; border-color: rgba(0,230,118,0.55); box-shadow: 0 0 26px rgba(0,230,118,0.3) inset; }
+    .h-compare .lose { color: #ff9d3d; border-color: rgba(255,157,61,0.4); opacity: 0.75; }
+    .h-compare .vs { font: 700 12px var(--display); letter-spacing: 0.14em; color: #ff4d6d; }
+
+    /* Watcher — the price, and the drop you get pinged about. */
+    .h-watch { background: radial-gradient(ellipse at 50% 40%, rgba(255,179,0,0.14), transparent 65%), #0b0710; }
+    .h-watch .price { position: relative; z-index: 1; font: 900 38px var(--display); color: var(--cyan);
+      line-height: 1; text-shadow: 0 0 26px rgba(0,240,255,0.45); }
+    .h-watch .price em { font-style: normal; font-size: 18px; opacity: 0.75; }
+    .h-watch .drop { position: relative; z-index: 1; font: 700 12px var(--display); letter-spacing: 0.1em;
+      color: #00e676; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(0,230,118,0.5);
+      background: rgba(0,230,118,0.1); }
+
+    /* Uptime — a heartbeat that is visibly alive. */
+    .h-uptime { background: radial-gradient(ellipse at 50% 40%, rgba(0,230,118,0.16), transparent 65%), #05100b; }
+    .h-uptime .pulse { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 12px;
+      font: 900 34px var(--display); color: #00e676; text-shadow: 0 0 26px rgba(0,230,118,0.5); }
+    .h-uptime .pulse i { width: 16px; height: 16px; border-radius: 50%; background: #00e676;
+      box-shadow: 0 0 0 0 rgba(0,230,118,0.75); animation: beat 1.8s ease-out infinite; }
+    @keyframes beat {
+      0%   { box-shadow: 0 0 0 0 rgba(0,230,118,0.7); }
+      70%  { box-shadow: 0 0 0 16px rgba(0,230,118,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,230,118,0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .h-uptime .pulse i { animation: none; } }
+    .tool .body { padding: 18px 20px 22px; }
+    .tool h2 { font-family: var(--display); font-size: 15px; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .tool p { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+    .tool .go { display: inline-block; margin-top: 14px; font: 700 11px var(--display); letter-spacing: 0.18em; color: #ffb300; }
+    #ctaBlock { margin-top: 52px; border: 1px solid rgba(255,30,30,0.4); border-radius: 18px;
+      padding: 32px 26px; background: radial-gradient(ellipse at 50% 0%, rgba(255,30,30,0.12), transparent 70%); }
+    #ctaBlock h2 { font-family: var(--display); font-size: 19px; letter-spacing: 0.08em; margin-bottom: 10px; }
+    #ctaBlock p { color: var(--muted); font-size: 14px; max-width: 500px; margin: 0 auto 22px; line-height: 1.6; }
+    #ctaBlock .cta { display: inline-block; color: #fff; text-decoration: none; font: 700 13px var(--display); letter-spacing: 0.18em;
+      padding: 14px 28px; border-radius: 999px; border: 1px solid rgba(255,30,30,0.65);
+      background: linear-gradient(180deg, rgba(255,30,30,0.35), rgba(194,0,20,0.5)); box-shadow: 0 0 22px rgba(255,30,30,0.4); }
+    footer { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: 0.14em; padding: 30px 0 40px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a class="brand" href="/">DIJA&nbsp;TECHNOLOGIES</a>
+    <a class="cta" href="/#contact">START A PROJECT &rarr;</a>
+  </div>
+  <main>
+    <div class="kicker">FREE FOREVER · NO SIGNUP</div>
+    <h1>FOUR <em>FREE TOOLS</em> FOR YOUR BUSINESS</h1>
+    <p class="sub">Built by DIJA to show, not tell. Each one solves a real problem in seconds —
+      and each one is a live demo of what we can build for you.</p>
+    <div class="grid">
+      <a class="tool" href="/check/">
+        <span class="hero h-check">
+          <span class="grade">B</span>
+          <span class="meter"><i style="width:78%"></i></span>
+          <span class="cap">GRADE YOUR SITE · A&ndash;F</span>
+        </span>
+        <span class="body">
+          <h2>📋 WEBSITE REPORT CARD</h2>
+          <p>Paste any site, get a grade from A to F across 14 checks — speed, mobile,
+            security, Google visibility and your WhatsApp link preview.</p>
+          <span class="go">CHECK A SITE →</span>
+        </span>
+      </a>
+      <a class="tool" href="/compare/">
+        <span class="hero h-compare">
+          <span class="duel">
+            <span class="side win">A</span>
+            <span class="vs">VS</span>
+            <span class="side lose">C</span>
+          </span>
+          <span class="cap">YOU vs. YOUR COMPETITOR</span>
+        </span>
+        <span class="body">
+          <h2>⚔️ YOUR SITE VS. THEIRS</h2>
+          <p>Put your website head-to-head against a competitor. One verdict,
+            and a table showing exactly where the loser bleeds visitors.</p>
+          <span class="go">START A BATTLE →</span>
+        </span>
+      </a>
+      <a class="tool" href="/watch/">
+        <span class="hero h-watch">
+          <span class="price">32,999 <em>EGP</em></span>
+          <span class="drop">▼ 18%</span>
+          <span class="cap">TELEGRAM PINGS YOU ON A PRICE DROP</span>
+        </span>
+        <span class="body">
+          <h2>🤖 PRICE &amp; STOCK WATCHER</h2>
+          <p>Paste a product link. Our robot watches it day and night and messages
+            you on Telegram when the price drops or it's back in stock.</p>
+          <span class="go">WATCH A PRODUCT →</span>
+        </span>
+      </a>
+      <a class="tool" href="/uptime/">
+        <span class="hero h-uptime">
+          <span class="pulse"><i></i>UP</span>
+          <span class="cap">WE WATCH IT EVERY 5 MINUTES</span>
+        </span>
+        <span class="body">
+          <h2>🛡 UPTIME GUARD</h2>
+          <p>Your website just died — would you even know? We check it every
+            5 minutes and message you on Telegram the second it breaks.</p>
+          <span class="go">GUARD MY SITE →</span>
+        </span>
+      </a>
+    </div>
+    <div id="ctaBlock">
+      <h2>NEED SOMETHING BUILT LIKE THIS?</h2>
+      <p>Every tool on this page was designed, built and shipped by DIJA TECHNOLOGIES —
+        games, apps, platforms and robots that work while you sleep.</p>
+      <a class="cta" href="/#contact">START A PROJECT &rarr;</a>
+    </div>
+  </main>
+  <footer>© DIJA TECHNOLOGIES · <a href="/">dija-technologies.com</a></footer>
+</body>
+</html>

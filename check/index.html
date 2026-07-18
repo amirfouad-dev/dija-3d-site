@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Website Report Card — DIJA TECHNOLOGIES</title>
+  <meta name="description" content="Free instant website check: speed, mobile, HTTPS, SEO, WhatsApp link preview and more. Graded A–F in seconds — by DIJA TECHNOLOGIES." />
+  <meta name="theme-color" content="#030014" />
+  <link rel="canonical" href="https://dija-technologies.com/check/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DIJA TECHNOLOGIES" />
+  <meta property="og:title" content="Free Website Report Card — grade your site in seconds" />
+  <meta property="og:description" content="Speed, mobile, HTTPS, SEO, WhatsApp preview — 14 checks, graded A–F, free. By DIJA TECHNOLOGIES." />
+  <meta property="og:url" content="https://dija-technologies.com/check/" />
+  <meta property="og:image" content="https://dija-technologies.com/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script defer src="/umami.js" data-website-id="e3871bad-edbe-425a-afa3-6fdd1911b5af"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@700;900&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #030014; --fg: #eef2ff; --muted: #8fa3c8; --cyan: #00f0ff;
+      --line: rgba(140, 160, 220, 0.16); --display: "Orbitron", sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: radial-gradient(ellipse at 50% -10%, #12002a 0%, var(--bg) 55%);
+      color: var(--fg); font-family: "Space Grotesk", sans-serif; min-height: 100vh;
+    }
+    a { color: var(--cyan); }
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 26px 6vw; }
+    .brand { text-decoration: none; font-family: "Audiowide", var(--display); font-size: 17px; letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #ff7a5c, #ff1e1e 55%, #c20014); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 9px rgba(255, 30, 30, 0.35)); }
+    .top .cta { color: #fff; text-decoration: none; font-size: 11px; letter-spacing: 0.2em; font-weight: 600; padding: 9px 16px;
+      border: 1px solid rgba(255, 30, 30, 0.65); border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,30,30,0.18), rgba(194,0,20,0.28)); box-shadow: 0 0 14px rgba(255,30,30,0.25); white-space: nowrap; }
+    main { max-width: 860px; margin: 0 auto; padding: 4vh 6vw 80px; text-align: center; }
+    .kicker { font-size: 11px; letter-spacing: 0.4em; color: var(--cyan); margin-bottom: 18px; }
+    h1 { font-family: var(--display); font-weight: 900; font-size: clamp(26px, 5vw, 46px); letter-spacing: 0.06em; line-height: 1.15; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, var(--cyan), #ff4d6d, #ff2bd6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { color: var(--muted); margin: 18px auto 36px; max-width: 560px; font-size: 15px; line-height: 1.6; }
+    form { display: flex; gap: 10px; max-width: 560px; margin: 0 auto; }
+    input {
+      flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: 12px;
+      color: var(--fg); font: 500 15px "Space Grotesk", sans-serif; padding: 15px 18px; outline: none; min-width: 0;
+    }
+    input:focus { border-color: rgba(0, 240, 255, 0.5); }
+    button {
+      font: 700 12px var(--display); letter-spacing: 0.18em; color: #030014; cursor: pointer;
+      background: linear-gradient(120deg, var(--cyan), #7ae7ff); border: 0; border-radius: 12px; padding: 15px 26px;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.35); white-space: nowrap;
+    }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    .fine { font-size: 11px; color: var(--muted); margin-top: 14px; letter-spacing: 0.08em; }
+    #status { margin-top: 40px; font-size: 13px; letter-spacing: 0.24em; color: var(--cyan); min-height: 20px; }
+    #status.err { color: #ff4d6d; letter-spacing: 0.05em; }
+    .scanning::after { content: ""; animation: dots 1.2s steps(4) infinite; }
+    @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+    #report { display: none; margin-top: 46px; text-align: left; }
+    .grade-wrap { display: flex; align-items: center; gap: 26px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .grade {
+      font-family: var(--display); font-weight: 900; font-size: 92px; line-height: 1;
+      width: 140px; height: 140px; display: flex; align-items: center; justify-content: center;
+      border-radius: 24px; border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+    }
+    .grade-info { max-width: 380px; }
+    .grade-info h2 { font-family: var(--display); font-size: 18px; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .grade-info p { color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.08); margin: 14px 0 4px; overflow: hidden; }
+    .bar span { display: block; height: 100%; border-radius: 3px; width: 0; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; margin-top: 34px; }
+    @media (max-width: 760px) { .checks { grid-template-columns: 1fr; } }
+    .check { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: rgba(255,255,255,0.028); }
+    .check .row { display: flex; align-items: center; gap: 10px; }
+    .badge { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none; }
+    .pass .badge { background: rgba(0,230,118,0.15); color: #00e676; }
+    .warn .badge { background: rgba(255,157,61,0.15); color: #ff9d3d; }
+    .fail .badge { background: rgba(255,30,30,0.15); color: #ff4d6d; }
+    .check h3 { font-size: 13.5px; font-weight: 600; letter-spacing: 0.04em; }
+    .check .detail { color: var(--muted); font-size: 12.5px; margin-top: 8px; line-height: 1.5; }
+    .check .advice { font-size: 12.5px; margin-top: 8px; line-height: 1.5; color: #ffd7a1; }
+    .check .advice::before { content: "→ "; color: var(--cyan); }
+    .share-block { margin-top: 30px; text-align: center; }
+    .share-label { font-size: 10px; letter-spacing: 0.34em; color: var(--muted); margin-bottom: 12px; }
+    .share-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .share-btn {
+      display: inline-flex; align-items: center; gap: 7px; cursor: pointer; text-decoration: none;
+      font: 600 11px "Space Grotesk", sans-serif; letter-spacing: 0.12em; color: var(--fg);
+      padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04); transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .share-btn:hover { border-color: rgba(0,240,255,0.55); transform: translateY(-1px); }
+    .share-btn.wa:hover { border-color: rgba(37,211,102,0.7); }
+    #ctaBlock { display: none; margin-top: 46px; border: 1px solid rgba(255,30,30,0.4); border-radius: 18px;
+      padding: 34px 26px; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(255,30,30,0.12), transparent 70%); }
+    #ctaBlock h2 { font-family: var(--display); font-size: 20px; letter-spacing: 0.08em; margin-bottom: 10px; }
+    #ctaBlock p { color: var(--muted); font-size: 14px; max-width: 480px; margin: 0 auto 22px; line-height: 1.6; }
+    #ctaBlock .cta { display: inline-block; color: #fff; text-decoration: none; font: 700 13px var(--display); letter-spacing: 0.18em;
+      padding: 14px 28px; border-radius: 999px; border: 1px solid rgba(255,30,30,0.65);
+      background: linear-gradient(180deg, rgba(255,30,30,0.35), rgba(194,0,20,0.5)); box-shadow: 0 0 22px rgba(255,30,30,0.4); }
+    #ctaBlock .mail { display: block; margin-top: 16px; font-size: 13px; }
+    footer { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: 0.14em; padding: 30px 0 40px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a class="brand" href="/">DIJA&nbsp;TECHNOLOGIES</a>
+    <a class="cta" href="/#contact">START A PROJECT &rarr;</a>
+  </div>
+  <main>
+    <div class="kicker">FREE TOOL · NO SIGNUP</div>
+    <h1>WEBSITE <em>REPORT CARD</em></h1>
+    <p class="sub">Paste any website below. In seconds you'll get a grade from A to F across
+      14 checks — speed, mobile, security, Google visibility, and how your link looks when
+      shared on WhatsApp.</p>
+    <form id="f">
+      <input id="url" type="text" placeholder="yourwebsite.com" autocomplete="off" spellcheck="false" required />
+      <button id="go" type="submit">CHECK IT</button>
+    </form>
+    <p class="fine">Free forever · no signup · built by DIJA TECHNOLOGIES</p>
+    <div id="status"></div>
+
+    <section id="report">
+      <div class="grade-wrap">
+        <div class="grade" id="gradeEl">–</div>
+        <div class="grade-info">
+          <h2 id="siteName"></h2>
+          <p id="summary"></p>
+          <div class="bar"><span id="barFill"></span></div>
+          <p id="scoreLine" style="font-size:12px;color:var(--muted)"></p>
+        </div>
+      </div>
+      <div class="share-block">
+        <div class="share-label">SHARE MY GRADE</div>
+        <div class="share-row">
+          <a class="share-btn wa" id="shWa" target="_blank" rel="noopener">🟢 WhatsApp</a>
+          <a class="share-btn" id="shFb" target="_blank" rel="noopener">Facebook</a>
+          <a class="share-btn" id="shX" target="_blank" rel="noopener">X / Twitter</a>
+          <a class="share-btn" id="shCopy">Copy link</a>
+          <a class="share-btn" id="shCard">⬇ Download grade card</a>
+        </div>
+      </div>
+      <div class="checks" id="checks"></div>
+      <div id="fbSlot"></div>
+      <div id="ctaBlock">
+        <h2 id="ctaTitle">WANT A SITE THAT SCORES AN A?</h2>
+        <p id="ctaText">DIJA TECHNOLOGIES builds fast, beautiful, bulletproof websites and apps —
+          and fixes every issue on this report. Tell us about your project; we answer fast.</p>
+        <a class="cta" href="/#contact">START A PROJECT &rarr;</a>
+        <a class="mail" href="mailto:dija-technologies@dija-technologies.com">dija-technologies@dija-technologies.com</a>
+      </div>
+    </section>
+    <div style="margin-top:40px;font-size:12px;color:var(--muted);letter-spacing:0.06em">
+      More free tools: <a href="/compare/">Your Site vs. Theirs</a> · <a href="/watch/">Price Watcher</a> · <a href="/uptime/">Uptime Guard</a>
+    </div>
+  </main>
+  <footer>© DIJA TECHNOLOGIES · <a href="/">dija-technologies.com</a></footer>
+
+  <script src="/feedback.js" defer></script>
+  <script>
+    const isDemo = !!new URLSearchParams(location.search).get("demo");
+    const gradeColors = { A: "#00e676", B: "#00f0ff", C: "#ff9d3d", D: "#ff4d6d", F: "#ff1e1e" };
+    const gradeWords = {
+      A: "Excellent — this site is in great shape.",
+      B: "Good — a few easy wins are being left on the table.",
+      C: "Average — visitors and Google are both noticing the gaps.",
+      D: "Weak — this site is losing business every day.",
+      F: "Critical — most visitors never get a fair first impression.",
+    };
+    const form = document.getElementById("f");
+    const statusEl = document.getElementById("status");
+    const report = document.getElementById("report");
+    const go = document.getElementById("go");
+
+    async function runCheck(url) {
+      statusEl.className = "scanning";
+      statusEl.textContent = "SCANNING " + url.toUpperCase().slice(0, 40);
+      report.style.display = "none";
+      go.disabled = true;
+      try {
+        const res = await fetch("/api/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "check failed");
+        render(data);
+        statusEl.textContent = "";
+        statusEl.className = "";
+      } catch (err) {
+        statusEl.className = "err";
+        statusEl.textContent = "✗ " + (err.message || "The site could not be checked.");
+      } finally {
+        go.disabled = false;
+      }
+    }
+
+    function render(d) {
+      const c = gradeColors[d.grade] || "#fff";
+      const g = document.getElementById("gradeEl");
+      g.textContent = d.grade;
+      g.style.color = c;
+      g.style.borderColor = c + "66";
+      g.style.boxShadow = `0 0 40px ${c}44`;
+      document.getElementById("siteName").textContent = new URL(d.finalUrl).hostname.toUpperCase();
+      document.getElementById("summary").textContent = gradeWords[d.grade] || "";
+      document.getElementById("scoreLine").textContent =
+        `Score ${d.score}/100 · responded in ${d.fetchMs}ms · ${d.checks.length} checks`;
+      const bar = document.getElementById("barFill");
+      bar.style.background = c;
+      const wrap = document.getElementById("checks");
+      wrap.innerHTML = "";
+      const order = { fail: 0, warn: 1, pass: 2 };
+      [...d.checks].sort((a, b) => order[a.status] - order[b.status]).forEach((ch) => {
+        const el = document.createElement("div");
+        el.className = "check " + ch.status;
+        const icon = ch.status === "pass" ? "✓" : ch.status === "warn" ? "!" : "✗";
+        el.innerHTML = `<div class="row"><span class="badge">${icon}</span><h3></h3></div>
+          <p class="detail"></p>${ch.advice ? '<p class="advice"></p>' : ""}`;
+        el.querySelector("h3").textContent = ch.label;
+        el.querySelector(".detail").textContent = ch.detail;
+        if (ch.advice) el.querySelector(".advice").textContent = ch.advice;
+        wrap.appendChild(el);
+      });
+      const issues = d.checks.filter((x) => x.status !== "pass").length;
+      const ctaBlock = document.getElementById("ctaBlock");
+      ctaBlock.style.display = "block";
+      if (issues === 0) {
+        document.getElementById("ctaTitle").textContent = "PERFECT SCORE — RESPECT.";
+        document.getElementById("ctaText").textContent =
+          "Whoever built this knew what they were doing. Need a game, an app or a platform next? That's what we do.";
+      } else {
+        document.getElementById("ctaTitle").textContent =
+          issues === 1 ? "1 ISSUE FOUND — WANT IT FIXED?" : issues + " ISSUES FOUND — WANT THEM FIXED?";
+      }
+      report.style.display = "block";
+      requestAnimationFrame(() => { bar.style.width = d.score + "%"; });
+      if (window.umami) umami.track("site-check", { grade: d.grade, score: d.score });
+      wireShare(d);
+      if (!isDemo && window.DijaFeedback) {
+        DijaFeedback.mount(document.getElementById("fbSlot"), {
+          tool: "check",
+          target: new URL(d.finalUrl).hostname,
+          result: d.grade + " (" + d.score + "/100)",
+        });
+      }
+    }
+
+    function wireShare(d) {
+      const host = new URL(d.finalUrl).hostname;
+      const link = `https://dija-technologies.com/check/?url=${encodeURIComponent(host)}`;
+      const text = `My website ${host} scored ${d.grade} (${d.score}/100) on the free DIJA Website Report Card. Grade yours in 10 seconds:`;
+      const track = (ch) => { if (window.umami) umami.track("share-grade", { channel: ch, grade: d.grade }); };
+      document.getElementById("shWa").href =
+        "https://wa.me/?text=" + encodeURIComponent(text + " " + link);
+      document.getElementById("shWa").onclick = () => track("whatsapp");
+      document.getElementById("shFb").href =
+        "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
+      document.getElementById("shFb").onclick = () => track("facebook");
+      document.getElementById("shX").href =
+        "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(link);
+      document.getElementById("shX").onclick = () => track("x");
+      const copyBtn = document.getElementById("shCopy");
+      copyBtn.onclick = async () => {
+        track("copy");
+        try {
+          await navigator.clipboard.writeText(link);
+          copyBtn.textContent = "✓ Copied";
+        } catch {
+          prompt("Copy this link:", link);
+        }
+        setTimeout(() => (copyBtn.textContent = "Copy link"), 2000);
+      };
+      document.getElementById("shCard").onclick = () => { track("card"); downloadCard(d, host); };
+    }
+
+    async function downloadCard(d, host) {
+      await Promise.all([
+        document.fonts.load("900 250px Orbitron"),
+        document.fonts.load("700 44px Orbitron"),
+        document.fonts.load("400 34px 'Space Grotesk'"),
+        document.fonts.load("400 40px Audiowide"),
+      ]).catch(() => {});
+      const S = 1080;
+      const cv = document.createElement("canvas");
+      cv.width = S; cv.height = S;
+      const cx = cv.getContext("2d");
+      const c = gradeColors[d.grade] || "#fff";
+      // backdrop
+      cx.fillStyle = "#030014"; cx.fillRect(0, 0, S, S);
+      let rg = cx.createRadialGradient(S / 2, 430, 60, S / 2, 430, 620);
+      rg.addColorStop(0, c + "2e"); rg.addColorStop(1, "rgba(0,0,0,0)");
+      cx.fillStyle = rg; cx.fillRect(0, 0, S, S);
+      cx.textAlign = "center";
+      // header
+      cx.font = "700 30px Orbitron, sans-serif";
+      cx.fillStyle = "rgba(238,242,255,0.85)";
+      cx.letterSpacing = "12px";
+      cx.fillText("WEBSITE REPORT CARD", S / 2, 110);
+      cx.letterSpacing = "0px";
+      // hostname
+      cx.font = "400 34px 'Space Grotesk', sans-serif";
+      cx.fillStyle = "#8fa3c8";
+      cx.fillText(host.toUpperCase(), S / 2, 175);
+      // grade tile
+      const gx = S / 2 - 170, gy = 240, gw = 340;
+      cx.strokeStyle = c + "88"; cx.lineWidth = 3;
+      cx.shadowColor = c; cx.shadowBlur = 60;
+      cx.beginPath(); cx.roundRect(gx, gy, gw, gw, 48); cx.stroke();
+      cx.shadowBlur = 0;
+      cx.font = "900 250px Orbitron, sans-serif";
+      cx.fillStyle = c;
+      cx.shadowColor = c; cx.shadowBlur = 40;
+      cx.fillText(d.grade, S / 2, gy + 258);
+      cx.shadowBlur = 0;
+      // score bar
+      const bw = 560, bx = S / 2 - bw / 2, by = 680;
+      cx.fillStyle = "rgba(255,255,255,0.1)";
+      cx.beginPath(); cx.roundRect(bx, by, bw, 14, 7); cx.fill();
+      cx.fillStyle = c;
+      cx.beginPath(); cx.roundRect(bx, by, bw * d.score / 100, 14, 7); cx.fill();
+      cx.font = "700 40px Orbitron, sans-serif";
+      cx.fillStyle = "#eef2ff";
+      cx.fillText(`${d.score} / 100`, S / 2, 762);
+      const issues = d.checks.filter((x) => x.status !== "pass").length;
+      cx.font = "400 30px 'Space Grotesk', sans-serif";
+      cx.fillStyle = "#8fa3c8";
+      cx.fillText(issues === 0 ? "no issues found — flawless" : `${issues} fixable issue${issues > 1 ? "s" : ""} found`, S / 2, 820);
+      // footer brand
+      cx.font = "400 40px Audiowide, Orbitron, sans-serif";
+      const bg2 = cx.createLinearGradient(0, 930, 0, 975);
+      bg2.addColorStop(0, "#ff7a5c"); bg2.addColorStop(0.5, "#ff1e1e"); bg2.addColorStop(1, "#c20014");
+      cx.fillStyle = bg2;
+      cx.fillText("DIJA TECHNOLOGIES", S / 2, 965);
+      cx.font = "400 26px 'Space Grotesk', sans-serif";
+      cx.fillStyle = "#00f0ff";
+      cx.fillText("free check → dija-technologies.com/check", S / 2, 1015);
+      cv.toBlob((blob) => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `website-grade-${d.grade}-${host}.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }, "image/png");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const url = document.getElementById("url").value.trim();
+      if (url) runCheck(url);
+    });
+    const pre = new URLSearchParams(location.search).get("url");
+    if (pre) { document.getElementById("url").value = pre; runCheck(pre); }
+
+    // ?demo=1 — filled sample result for card screenshots (no network)
+    if (new URLSearchParams(location.search).get("demo")) {
+      [".kicker", "h1", ".sub", "#f", ".fine", "#status"].forEach((s) => {
+        const e = document.querySelector(s); if (e) e.style.display = "none";
+      });
+      document.querySelector("main").style.paddingTop = "8px";
+      const ctaB = document.getElementById("ctaBlock"); if (ctaB) ctaB.style.display = "none";
+      render({
+        finalUrl: "https://your-site.com/", grade: "B", score: 78, fetchMs: 412, htmlKb: 180,
+        checks: [
+          { id: "share", label: "WhatsApp / Facebook link preview", status: "fail",
+            detail: "No Open Graph tags — your link shows as a bare grey URL on WhatsApp.",
+            advice: "Add og:title, og:description and a 1200×630 image for a rich preview card." },
+          { id: "analytics", label: "Visitor analytics", status: "fail",
+            detail: "No analytics detected — you can't see your visitors.",
+            advice: "Install a privacy-friendly analytics tool to see what works." },
+          { id: "https", label: "Secure connection (HTTPS)", status: "pass",
+            detail: "Your site loads over an encrypted HTTPS connection." },
+          { id: "speed", label: "Server response time", status: "pass",
+            detail: "Responded in 412ms — fast." },
+          { id: "mobile", label: "Mobile-ready (viewport)", status: "pass",
+            detail: "A mobile viewport is configured." },
+          { id: "title", label: "Page title", status: "pass", detail: 'Title: "Your Site — Home"' },
+        ],
+      });
+      const ctaB2 = document.getElementById("ctaBlock"); if (ctaB2) ctaB2.style.display = "none";
+    }
+  </script>
+</body>
+</html>

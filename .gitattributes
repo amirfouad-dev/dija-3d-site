@@ -1,0 +1,6 @@
+# keep the diff and language stats about OUR code, not the vendored library
+vendor/** linguist-vendored
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.webp binary
